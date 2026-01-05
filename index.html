@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đếm ngược ngày nhập ngũ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --text: #fafcff;
+    --muted: #adbbc9;
+    --accent: #9fd3ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #000;
+    overflow: hidden;
+    color: var(--text);
+}
+
+/* VIDEO NỀN */
+.bg-video {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+}
+.bg-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.55) contrast(1.05);
+}
+
+/* OVERLAY CINEMATIC */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 50% 20%, rgba(255,255,255,.06), transparent 70%),
+        linear-gradient(to bottom, rgba(0,0,0,.3), rgba(0,0,0,.85));
+    z-index: -2;
+}
+
+/* NOISE SUBTLE */
+.noise {
+    position: fixed;
+    inset: 0;
+    background: url("https://grainy-gradients.vercel.app/noise.svg");
+    opacity: .06;
+    z-index: -1;
+}
+
+/* SVG WAVE */
+.wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 220px;
+    z-index: 1;
+}
+.wave svg { width: 100%; height: 100%; }
+
+/* CARD */
+.card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    padding: 48px 40px;
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(18px);
+    border-radius: 24px;
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.5),
+        inset 0 0 0 1px rgba(255,255,255,.08);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 38px;
+}
+.header .line {
+    width: 60px;
+    height: 2px;
+    background: var(--accent);
+    margin: 0 auto 14px;
+}
+.header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+.header span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* TIMER */
+.timer {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+}
+.unit {
+    text-align: center;
+}
+.value {
+    font-size: 36px;
+    font-weight: 600;
+}
+.label {
+    margin-top: 6px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 38px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+/* CARD ANIMATION */
+.card {
+    animation: fadeUp 1.8s ease forwards;
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 480px) {
+    .card {padding: 36px 24px;}
+    .value {font-size: 32px;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-video">
+    <video autoplay muted loop playsinline>
+        <source src="https://dunsiky.github.io/couin/snaptik.vn_9WPfP.mp4" type="video/mp4">
+    </video>
+</div>
+
+<div class="overlay"></div>
+<div class="noise"></div>
+
+<div class="wave">
+<svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+<path fill="#0a1a26" fill-opacity="1">
+<animate attributeName="d" dur="16s" repeatCount="indefinite"
+values="
+M0,224 C120,214 240,174 360,170 480,166 600,200 720,214 840,228 960,220 1080,200 1200,180 1320,190 1440,210 L1440,320 L0,320 Z;
+M0,214 C120,234 240,214 360,204 480,194 600,174 720,184 840,194 960,224 1080,230 1200,236 1320,214 1440,204 L1440,320 L0,320 Z;
+M0,224 C120,214 240,174 360,170 480,166 600,200 720,214 840,228 960,220 1080,200 1200,180 1320,190 1440,210 L1440,320 L0,320 Z
+"/>
+</path>
+</svg>
+</div>
+
+<div class="container">
+    <div class="card">
+        <div class="header">
+            <div class="line"></div>
+            <h1>NGÀY NHẬP NGŨ</h1>
+            <span>04 THÁNG 03 NĂM 2026</span>
+        </div>
+
+        <div class="timer">
+            <div class="unit">
+                <div class="value" id="d">0</div>
+                <div class="label">NGÀY</div>
+            </div>
+            <div class="unit">
+                <div class="value" id="h">0</div>
+                <div class="label">GIỜ</div>
+            </div>
+            <div class="unit">
+                <div class="value" id="m">0</div>
+                <div class="label">PHÚT</div>
+            </div>
+            <div class="unit">
+                <div class="value" id="s">0</div>
+                <div class="label">GIÂY</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            SẴN SÀNG LÊN ĐƯỜNG
+        </div>
+    </div>
+</div>
+
+<audio id="bgm" loop>
+    <source src="https://dunsiky.github.io/couin/ Giữa Hoà Bình _ Anh Tú x LyLy _ Official Lyrics Video [8Xl8eAOjfL0].mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const target = new Date("2026-03-04T00:00:00").getTime();
+function tick(){
+    const now = Date.now();
+    const diff = target - now;
+    if(diff <= 0){
+        document.querySelector(".card").innerHTML = "<h2>ĐÃ ĐẾN NGÀY NHẬP NGŨ</h2>";
+        return;
+    }
+    d.textContent = Math.floor(diff/86400000);
+    h.textContent = Math.floor(diff/3600000)%24;
+    m.textContent = Math.floor(diff/60000)%60;
+    s.textContent = Math.floor(diff/1000)%60;
+}
+tick(); setInterval(tick,1000);
+
+document.body.addEventListener("click",()=>bgm.play(),{once:true});
+</script>
+
+</body>
+</html>
